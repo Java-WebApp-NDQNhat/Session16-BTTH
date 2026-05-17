@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">Mini Ecommerce</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/cart">Giỏ hàng</a>
+            <a class="nav-link active" href="/checkout">Thanh toán</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header">Thông tin giao hàng</div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/checkout}" th:object="${checkoutForm}">
+                        <div class="mb-3">
+                            <label class="form-label">Họ tên</label>
+                            <input class="form-control" th:field="*{customerName}">
+                            <div class="text-danger small" th:errors="*{customerName}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" th:field="*{customerEmail}">
+                            <div class="text-danger small" th:errors="*{customerEmail}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input class="form-control" th:field="*{customerPhone}">
+                            <div class="text-danger small" th:errors="*{customerPhone}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Địa chỉ</label>
+                            <input class="form-control" th:field="*{shippingAddress}">
+                            <div class="text-danger small" th:errors="*{shippingAddress}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ghi chú</label>
+                            <textarea class="form-control" rows="3" th:field="*{note}"></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Xác nhận đặt hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">Đơn hàng của bạn</div>
+                <div class="card-body">
+                    <div th:if="${cart.empty}" class="alert alert-info">Giỏ hàng đang trống.</div>
+                    <div th:unless="${cart.empty}" class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between" th:each="item : ${cart.items}">
+                            <span th:text="|${item.productName} x ${item.quantity}|"></span>
+                            <span><span th:text="${item.lineTotal}"></span> VND</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between fw-bold">
+                            <span>Tổng cộng</span>
+                            <span><span th:text="${cart.totalAmount}"></span> VND</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+
